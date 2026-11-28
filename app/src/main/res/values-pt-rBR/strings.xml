@@ -194,6 +194,7 @@
     <string name="settings_connection_polling">Consulta periódica</string>
     <string name="settings_connection_reconnecting">Reconectando</string>
     <string name="settings_section_company">Empresa</string>
+    <string name="company_switch_title">Trocar de empresa</string>
     <string name="settings_section_appearance">Aparência</string>
     <string name="settings_theme_system">Sistema</string>
     <string name="settings_theme_dark">Escuro</string>

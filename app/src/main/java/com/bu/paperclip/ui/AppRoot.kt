@@ -124,6 +124,8 @@ private fun MainShell(pendingLink: String?, onLinkConsumed: () -> Unit, onSigned
     val backStack by controller.currentBackStackEntryAsState()
     val route = backStack?.destination?.route
     val company by AppState.company.collectAsState()
+    val companies by AppState.companies.collectAsState()
+    var showCompanySheet by remember { mutableStateOf(false) }
     val badges by AppState.badges.collectAsState()
     val decisionsBadge by AppState.decisionsBadge.collectAsState()
     val snackHost = remember { SnackbarHostState() }
@@ -179,6 +181,15 @@ private fun MainShell(pendingLink: String?, onLinkConsumed: () -> Unit, onSigned
             }
     }
 
+    if (showCompanySheet) {
+        CompanySwitcherSheet(
+            companies = companies,
+            currentId = company?.id,
+            onPick = { c -> if (c.id != company?.id) AppState.selectCompany(c) },
+            onDismiss = { showCompanySheet = false },
+        )
+    }
+
     CompositionLocalProvider(LocalNav provides nav) {
     Scaffold(
         // Inner screens own the status-bar inset; this scaffold only reserves room for the bottom bar.
@@ -198,6 +209,8 @@ private fun MainShell(pendingLink: String?, onLinkConsumed: () -> Unit, onSigned
                     },
                     selected = route,
                     onSelect = { nav.tab(it) },
+                    // Long press on Home: quick company switcher (only when there is more than one).
+                    onLongPress = { if (it == Routes.DASHBOARD && companies.size > 1) showCompanySheet = true },
                 )
             }
         },

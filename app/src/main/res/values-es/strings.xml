@@ -194,6 +194,7 @@
     <string name="settings_connection_polling">Sondeo</string>
     <string name="settings_connection_reconnecting">Reconectando</string>
     <string name="settings_section_company">Empresa</string>
+    <string name="company_switch_title">Cambiar de empresa</string>
     <string name="settings_section_appearance">Apariencia</string>
     <string name="settings_theme_system">Sistema</string>
     <string name="settings_theme_dark">Oscuro</string>
