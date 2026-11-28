@@ -9,7 +9,9 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,8 +100,10 @@ data class BarItem(val key: String, val label: String, val icon: ImageVector, va
 
 /** Bottom navigation: compact, hairline on top, a soft pill behind the selected icon. */
 @Composable
-fun AppBottomBar(items: List<BarItem>, selected: String?, onSelect: (String) -> Unit) {
+@OptIn(ExperimentalFoundationApi::class)
+fun AppBottomBar(items: List<BarItem>, selected: String?, onSelect: (String) -> Unit, onLongPress: (String) -> Unit = {}) {
     val cs = MaterialTheme.colorScheme
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     Column(Modifier.fillMaxWidth().background(cs.surface)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(cs.outlineVariant))
         Row(
@@ -115,11 +119,16 @@ fun AppBottomBar(items: List<BarItem>, selected: String?, onSelect: (String) -> 
                     Modifier
                         .weight(1f)
                         .fillMaxSize()
-                        .clickable(
+                        .combinedClickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = ripple(bounded = false, radius = 36.dp),
                             role = Role.Tab,
-                        ) { onSelect(item.key) },
+                            onClick = { onSelect(item.key) },
+                            onLongClick = {
+                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                onLongPress(item.key)
+                            },
+                        ),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {

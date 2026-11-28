@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.QuestionAnswer
+import androidx.compose.material.icons.outlined.Business
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.PersonOff
@@ -44,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.background
 import com.bu.paperclip.R
 import com.bu.paperclip.data.AppState
+import com.bu.paperclip.data.Company
 import com.bu.paperclip.ui.components.AgentAvatar
 import com.bu.paperclip.ui.components.Avatar
 import com.bu.paperclip.ui.components.ISSUE_STATUSES
@@ -256,3 +258,18 @@ internal fun IssueProjectSheet(currentId: String?, onPick: (String?) -> Unit, on
 
 @Composable
 internal fun issueAgentDot(id: String?): Color = agentStatusColor(AppState.agent(id)?.status ?: "idle")
+
+@Composable
+internal fun CompanySwitcherSheet(companies: List<Company>, currentId: String?, onPick: (Company) -> Unit, onDismiss: () -> Unit) {
+    IssueSheet(stringResource(R.string.company_switch_title), onDismiss) {
+        companies.forEach { c ->
+            IssueSheetRow(
+                selected = c.id == currentId,
+                onClick = { onPick(c); onDismiss() },
+                leading = { Icon(Icons.Outlined.Business, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                title = c.name,
+                subtitle = c.issuePrefix.ifBlank { null },
+            )
+        }
+    }
+}
